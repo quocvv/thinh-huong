@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { wedding } from "@/config/wedding";
 import { formatLongDate } from "@/lib/date";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -8,7 +8,6 @@ import { cn } from "@/lib/cn";
 
 type Form = { name: string; attending: "yes" | "no" | ""; guests: number; side: string; phone: string; message: string };
 type Status = "idle" | "sending" | "sent" | "error";
-type Wish = { name: string; side?: string; message: string; date: string };
 
 const initial: Form = { name: "", attending: "", guests: 1, side: "Khách nhà trai", phone: "", message: "" };
 
@@ -19,24 +18,8 @@ export default function RSVP() {
   const [form, setForm] = useState<Form>(initial);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const [wishes, setWishes] = useState<Wish[]>([]);
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
   const yes = form.attending === "yes";
-
-  const loadWishes = async () => {
-    try {
-      const res = await fetch(wedding.rsvp.endpoint, { cache: "no-store" });
-      if (!res.ok) return;
-      const json = await res.json();
-      if (json && Array.isArray(json.wishes)) setWishes(json.wishes);
-    } catch {
-      /* ignore */
-    }
-  };
-
-  useEffect(() => {
-    loadWishes();
-  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,17 +42,6 @@ export default function RSVP() {
       });
       if (!res.ok) throw new Error();
       setStatus("sent");
-      if (form.message.trim()) {
-        setWishes((prev) => [
-          {
-            name: form.name.trim(),
-            side: form.side,
-            message: form.message.trim(),
-            date: new Intl.DateTimeFormat("vi-VN").format(new Date()),
-          },
-          ...prev,
-        ]);
-      }
     } catch {
       setStatus("error");
       setError("Có lỗi xảy ra, vui lòng thử lại sau nhé.");
@@ -180,25 +152,6 @@ export default function RSVP() {
               </button>
             </div>
           </form>
-        )}
-
-        {/* Sổ lưu bút hiển thị trực tiếp các lời chúc đã gửi */}
-        {wishes.length > 0 && (
-          <div className="mt-12">
-            <p className="eyebrow text-center">Sổ lưu bút ({wishes.length} lời chúc)</p>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-              {wishes.slice(0, 12).map((w, idx) => (
-                <li key={`${w.name}-${idx}`} className="card-night p-5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-serif text-lg text-[#1B2A4A]">{w.name}</span>
-                    <span className="text-[11px] text-[#56637A]/70">{w.date}</span>
-                  </div>
-                  {w.side && <p className="text-[10px] uppercase tracking-[0.12em] text-[#A88635]">{w.side}</p>}
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#56637A]">{w.message}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         )}
       </div>
     </section>
