@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "lenis/dist/lenis.css";
+
+:root {
+  --bg-page: #FBF9F5;
+  --bg-alt: #F4F0EB;
+  --card: #FFFFFF;
+  --card-border: #E6DDD0;
+  --ink: #1B2A4A;
+  --ink-deep: #16213E;
+  --muted: #56637A;
+  --gold: #C8A253;
+  --gold-light: #E9D19E;
+  --sage: #7F967B;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  html.scroll-locked,
+  html.scroll-locked body {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-[#FBF9F5] font-sans text-[#1B2A4A] antialiased overflow-x-clip;
+  }
+  ::selection {
+    @apply bg-[#1B2A4A] text-[#FBF9F5];
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#C8A253];
+  }
+}
+
+@layer components {
+  .section {
+    @apply relative z-10 mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 sm:py-24 md:py-28;
+  }
+  /* Soft Linen alternate band */
+  .band-night {
+    @apply relative z-10 bg-[#F4F0EB] text-[#1B2A4A];
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A88635];
+  }
+  .card {
+    @apply rounded-[1.75rem] border border-[#E6DDD0] bg-white shadow-soft;
+  }
+  .card-night {
+    @apply rounded-[1.75rem] border border-[#E6DDD0] bg-white text-[#1B2A4A] shadow-soft;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/75 bg-[#1B2A4A] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FBF9F5] shadow-glow transition-all duration-300 hover:bg-[#263C68] active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/80 bg-gradient-to-r from-[#C8A253] via-[#E5C98B] to-[#C8A253] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#16213E] shadow-[0_10px_28px_-6px_rgba(212,175,55,0.5)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#1B2A4A]/30 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1B2A4A] transition-colors duration-300 hover:border-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-[#FBF9F5];
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#1B2A4A]/30 bg-white px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1B2A4A] transition-colors duration-300 hover:border-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-[#FBF9F5];
+  }
+  .field {
+    @apply w-full rounded-2xl border border-[#E6DDD0] bg-white px-4 py-3.5 text-[#1B2A4A] placeholder:text-[#56637A]/55 focus:border-[#1B2A4A] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/35;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .text-silver-gradient {
+    background: linear-gradient(100deg, #98a2b0 0%, #ffffff 35%, #b8c0cb 55%, #f2e6c9 80%, #98a2b0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- split-flap countdown ---------- */
+@keyframes flap-top {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-90deg); }
+}
+@keyframes flap-bottom {
+  from { transform: rotateX(90deg); }
+  to { transform: rotateX(0deg); }
+}
+.flap-top-anim {
+  transform-origin: bottom;
+  animation: flap-top 0.28s ease-in forwards;
+}
+.flap-bottom-anim {
+  transform-origin: top;
+  animation: flap-bottom 0.28s ease-out 0.28s both;
+}
